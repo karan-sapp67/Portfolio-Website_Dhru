@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+html {
+  background: #f6efe6;
+  color: #181512;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f6efe6;
+  color: #181512;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #181512;
+  color: #fffaf3;
+}
+
+.editorial-image {
+  filter: saturate(0.68) contrast(1.08) brightness(0.92);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Comp Card Printable Rules */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .comp-card-modal-content,
+  .comp-card-modal-content * {
+    visibility: visible !important;
+  }
+  .comp-card-modal-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 2cm !important;
+    background: #fffaf3 !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 2rem !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
